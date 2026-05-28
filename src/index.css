@@ -1,13 +1,23 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --glass-bg: rgba(15, 23, 42, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-bg: rgba(17, 25, 40, 0.48);
+  --glass-bg-strong: rgba(15, 20, 35, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --surface-shadow: 0 18px 60px rgba(2, 6, 23, 0.45);
+  --glow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 0 28px rgba(129, 140, 248, 0.28);
 }
 
 :root[data-theme='light'] {
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(148, 163, 184, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(15, 23, 42, 0.14);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --surface-shadow: 0 18px 45px rgba(30, 41, 59, 0.14);
+  --glow: 0 0 0 1px rgba(99, 102, 241, 0.24), 0 0 24px rgba(56, 189, 248, 0.18);
 }
 
 html,
@@ -19,7 +29,12 @@ body,
 body {
   margin: 0;
   font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 10% 20%, #4338ca55, transparent 35%),
+    radial-gradient(circle at 90% 10%, #06b6d455, transparent 35%),
+    linear-gradient(120deg, #020617, #0f172a 45%, #172554);
+  background-attachment: fixed;
 }
 
 * {
@@ -29,17 +44,125 @@ body {
 .glass-panel {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  border-radius: 1.2rem;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--surface-shadow);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.2rem;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--surface-shadow);
 }
 
 .glass-input {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.glass-input:focus {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: var(--glow);
+  transform: translateY(-1px);
 }
 
 .glass-input::placeholder {
-  color: rgb(203 213 225);
+  color: rgb(148 163 184);
 }
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(36px);
+  opacity: 0.52;
+  pointer-events: none;
+  animation: floatOrb 9s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 18rem;
+  height: 18rem;
+  top: 10%;
+  left: -5%;
+  background: linear-gradient(135deg, #06b6d4, #818cf8);
+}
+
+.orb-2 {
+  width: 22rem;
+  height: 22rem;
+  right: -8%;
+  top: 32%;
+  background: linear-gradient(135deg, #22d3ee, #c084fc);
+  animation-delay: 1.4s;
+}
+
+.orb-3 {
+  width: 15rem;
+  height: 15rem;
+  bottom: 6%;
+  left: 35%;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  animation-delay: 2.2s;
+}
+
+.weather-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(140deg, #67e8f9, #c4b5fd);
+  opacity: 0.5;
+  animation: drift 11s linear infinite;
+}
+
+.weather-particle:nth-child(2n) {
+  animation-duration: 14s;
+  opacity: 0.4;
+}
+
+.weather-particle:nth-child(3n) {
+  animation-duration: 17s;
+}
+
+.panel-hover {
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.panel-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--surface-shadow), 0 0 0 1px rgba(125, 211, 252, 0.24);
+}
+
+.soft-text {
+  color: var(--text-secondary);
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  50% {
+    transform: translate3d(55px, -40px, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, -120px, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+

@@ -1,34 +1,38 @@
-# SkyCast Pro - Weather Dashboard
+﻿# NimbusIQ - Climate Intelligence Platform
 
-Modern, fully responsive, production-ready weather dashboard built with React, Vite, Tailwind CSS v4, Zustand, Framer Motion, Recharts, and OpenWeather API.
+NimbusIQ is a premium, portfolio-ready weather analytics dashboard built with React, Vite, Tailwind CSS v4, Zustand, Framer Motion, Recharts, and OpenWeather API.
 
-## Features
+## What Makes It Unique
 
-- Real-time current weather and 7-day forecast
-- Hourly analytics charts (temperature, rain probability, humidity, wind)
-- Air Quality Index page
-- City search with debounce and recent searches
-- Browser geolocation support
-- Favorites / saved cities
-- Celsius/Fahrenheit toggle
-- Dark/light theme with persistence
-- Weather highlights (sunrise/sunset, UV, visibility, pressure, humidity, wind)
-- Weather alerts section
-- PWA-ready configuration using `vite-plugin-pwa`
-- Responsive glassmorphism dashboard UI with animated transitions
+- Futuristic SaaS-inspired visual identity (not a generic weather clone)
+- Layered glassmorphism with glow accents, animated orbs, and atmospheric particles
+- Bento-grid dashboard composition with asymmetric analytics sections
+- Climate-focused naming and storytelling: insights, trends, comfort index, watchlist
+- Rich micro-interactions, hover depth, smooth motion transitions, and shimmer loading
+
+## Core Features
+
+- Real-time weather and periodic refresh
+- Forecast trend analytics (temperature, rain probability, humidity, wind)
+- Air Quality Index + pollutant breakdown
+- Favorites watchlist and recent city search behavior
+- Debounced city search and geolocation support
+- Celsius/Fahrenheit toggle and persisted dark/light theme
+- Progressive Web App support
+- Responsive layout with animated mobile sidebar
 
 ## Tech Stack
 
 - React 19 + Vite 8
 - Tailwind CSS v4 (`@tailwindcss/vite`)
 - React Router DOM
+- Zustand
 - Axios
 - Framer Motion
 - Recharts
 - Lucide React
-- Zustand
 
-## Environment Setup
+## Environment
 
 Create a `.env` file in project root:
 
@@ -36,14 +40,14 @@ Create a `.env` file in project root:
 VITE_WEATHER_API_KEY=your_api_key_here
 ```
 
-## Run Locally
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build For Production
+## Production Build
 
 ```bash
 npm run build
@@ -65,19 +69,18 @@ src/
   utils/
 ```
 
-## API Notes
+## API Endpoints
 
-- Uses OpenWeather endpoints:
-  - Geocoding (`/geo/1.0`)
-  - Current weather (`/data/2.5/weather`)
-  - One Call (`/data/2.5/onecall`)
-  - Air pollution (`/data/2.5/air_pollution`)
-- API key is read from `import.meta.env.VITE_WEATHER_API_KEY`.
+- Geocoding (`/geo/1.0`)
+- Current weather (`/data/2.5/weather`)
+- Forecast (`/data/2.5/forecast`)
+- Air pollution (`/data/2.5/air_pollution`)
 
-## Deployment
+## Deploy
 
-Deploy the `dist` output to Vercel, Netlify, Cloudflare Pages, or any static hosting provider after running:
+Deploy `dist` to Vercel, Netlify, Cloudflare Pages, or any static host after:
 
 ```bash
 npm run build
 ```
+
